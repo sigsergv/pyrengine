@@ -59,7 +59,6 @@ def render_text_markup(text):
         preview_html = md.convert(preview_part)
 
     complete_html = md.convert(complete_text)
-    print(123123)
     return (preview_html, complete_html)
 
 storage_img_re = False
