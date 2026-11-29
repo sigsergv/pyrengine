@@ -344,7 +344,8 @@ acronym {
 	line-height: 1.45;
 }
 
-#sidebar .widget {
+#sidebar .widget,
+#sidebar .pages-widget {
 	background-color: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: var(--radius);
@@ -352,7 +353,8 @@ acronym {
 	box-shadow: var(--shadow);
 }
 
-#sidebar .widget:empty {
+#sidebar .widget:empty,
+#sidebar .pages-widget:empty {
 	display: none;
 }
 
