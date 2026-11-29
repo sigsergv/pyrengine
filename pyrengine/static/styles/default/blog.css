@@ -109,6 +109,7 @@
 	--bg: #f4f3ef;
 	--surface: #ffffff;
 	--surface-2: #f8f8f5;
+	--toptitle: #a11113;
 	--text: #1d1d1f;
 	--muted: #6b6b71;
 	--faint: #9a9aa1;
@@ -275,10 +276,10 @@ acronym {
 #topbar .title a,
 #topbar-admin .title a {
 	font-family: var(--sans);
-	font-size: clamp(1.2rem, 1.1vw + .85rem, 1.55rem);
+	font-size: clamp(2.2rem, 1.1vw + .85rem, 1.55rem);
 	font-weight: 750;
 	letter-spacing: -.02em;
-	color: var(--text);
+	color: var(--toptitle);
 	text-decoration: none;
 	white-space: nowrap;
 	overflow: hidden;
@@ -289,7 +290,7 @@ acronym {
 
 #topbar .title a:hover,
 #topbar-admin .title a:hover {
-	color: var(--accent);
+	color: var(--toptitle);
 }
 
 #topbar .title em,
