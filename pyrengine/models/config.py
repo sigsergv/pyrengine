@@ -1,3 +1,5 @@
+import datetime
+
 import pytz
 
 from pyrengine.utils import cache
@@ -38,12 +40,15 @@ def get(key, force=False):
             cache.set_value(key, v)
             value = v
 
-    if key == 'timezone' and not isinstance(value, pytz.tzinfo.DstTzInfo):
+    # Any tzinfo instance means the value was already converted and cached.
+    # Note: pytz.UTC is a plain tzinfo, not a DstTzInfo, so checking for
+    # DstTzInfo re-converted the cached object and raised AttributeError.
+    if key == 'timezone' and not isinstance(value, datetime.tzinfo):
         # convert timezone string to the timezone object
         try:
             value = pytz.timezone(value)
-        except pytz.exceptions.UnknownTimeZoneError:
-            value = pytz.timezone('UTC')
+        except (pytz.exceptions.UnknownTimeZoneError, AttributeError, TypeError):
+            value = pytz.UTC
         cache.set_value(key, value)
 
     return cache.get_value(key)
