@@ -27,7 +27,7 @@
 {% for b in backups %}
   <tr id="list-tr-{{ b['ind'] }}" data-row-value="{{ b['id'] }}">
     <td><input type="checkbox" value="{{ b['id'] }}" class="list-cb"/></td>
-    <td><a href="#" class="border-icon" onclick="pyrengine.startBackupRestore('{{ url_for('admin.restore_backup', backup_id=b['id']) }}', 'rb-{{ b['ind'] }}'); return false;" id="rb-{{ b['ind'] }}">{{ _('restore') }}</a></td>
+    <td><a href="#" onclick="pyrengine.startBackupRestore('{{ url_for('admin.restore_backup', backup_id=b['id']) }}', 'rb-{{ b['ind'] }}'); return false;" id="rb-{{ b['ind'] }}">{{ _('restore') }}</a></td>
     <td><a href="{{ url_for('admin.download_backup', backup_id=b['id']) }}" title="{{ _('Download backup') }}">{{ b['filename'] }}</a></td>
     <td><acronym title="{{ _('{0} bytes').format(b['size']) }}">{{ b['size'] | filesizeformat }}</acronym></td>
   </tr>

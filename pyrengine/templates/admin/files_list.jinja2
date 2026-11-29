@@ -29,8 +29,9 @@
 </form>
 </div>
 
-<div>
+<div class="button-row">
   <button class="button" id="show-upload-form-link" onclick="$('#upload-file-form').show(0); $('#show-upload-form-link').hide(0); return false;"><span class="fa fa-upload"></span> {{ _('upload file') }}</button>
+  <button class="button" id="delete-selected-btn-top" onclick="pyrengine.deleteSelectedFiles('files-table', '{{ url_for('admin.delete_files_ajax') }}', 'delete-selected-btn-top'); return false;"><span class="fa fa-trash-o"></span> {{ _('delete selected') }}</button>
 </div>
 
 <table border="0" class="items-list" cellpadding="0" cellspacing="0" id="files-table">
@@ -46,7 +47,7 @@
 {% for f in files %}
 <tr id="list-tr-{{ f.id }}" data-row-value="{{ f.id }}">
   <td><input type="checkbox" value="{{ f.id }}" class="list-cb"/></td>
-  <td><a href="{{ url_for('admin.edit_file_props', file_id=f.id) }}" class="border-icon" title="{{ _('edit') }}"><span class="fa fa-edit"></span></a>
+  <td><a href="{{ url_for('admin.edit_file_props', file_id=f.id) }}" title="{{ _('edit') }}"><span class="fa fa-edit"></span></a>
   <td><a href="{{ url_for('blog.download_file', filename=f.name) }}" title="{{ _('Download file') }}"><span class="fa fa-download"></span></a></td>
   </td>
   <td>{{ f.name }}</td>

@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ get_locale() }}">
 {% set editor_permission = h.user_has_permission(current_user, 'editor') %}
 {% set admin_permission = h.user_has_permission(current_user, 'admin') %}
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <script language="javascript" src="/static/js/jquery.min.js"></script>
   <script language="javascript" src="/static/js/jquery/field-selection.js"></script>
   <script language="javascript" src="/static/js/tr-{{get_locale()}}.js"></script>
@@ -17,24 +18,23 @@
 </head>
 
 <body>
-  <div id="topbar"><div class="title"><a href="{{ url_for('blog.index') }}">{{ h.get_config('site_title') }}</a>{% block topbar_suffix %}{% endblock %}</div></div>
+  <header id="topbar"><div class="title"><a href="{{ url_for('blog.index') }}">{{ h.get_config('site_title') }}</a>{% block topbar_suffix %}{% endblock %}</div></header>
 
   <div id="contentbar">
-    <div id="content">
+    <main id="content">
 {% block content %}{% endblock %}
-    </div>
-    <div id="bottombar"><div class="title">{{ h.get_config('site_copyright') }} | <a href="https://github.com/sigsergv/pyrengine">{{ _('Powered by pyrengine') }}</a></div>
-    </div>
+    </main>
+
+    <aside id="sidebar">
+      {% include 'widgets/pages.jinja2' %}
+      {% include 'widgets/search.jinja2' %}
+      {% include 'widgets/actions.jinja2' %}
+      {% include 'widgets/tags_cloud.jinja2' %}
+    </aside>
   </div>
 
-  <div id="sidebar">
-    {% include 'widgets/pages.jinja2' %}
-    {% include 'widgets/search.jinja2' %}
-    <!-- <include file="/widgets/account.mako"/> -->
-    {% include 'widgets/actions.jinja2' %}
-    {% include 'widgets/tags_cloud.jinja2' %}
-  </div>
-
-
+  <footer id="bottombar">
+    <div class="title">{{ h.get_config('site_copyright') }} | <a href="https://github.com/sigsergv/pyrengine">{{ _('Powered by pyrengine') }}</a></div>
+  </footer>
 </body>
 </html>

@@ -2,9 +2,17 @@
 
 This file contains releases history along with the most important changes.
 
-## 1.0.10
+## 1.0.11
 
 Release: 2026-xx-xx
+
+AI-assisted release.
+
+* fixed issue with timezone config
+
+## 1.0.10
+
+Release: 2026-08-12
 
 * fixed default uwsgi config and increased headers buffer size
 * removed website comment field

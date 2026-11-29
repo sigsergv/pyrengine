@@ -408,14 +408,17 @@ var deleteSelectedFiles = function(table_id, url) {
 		alert(tr('AJAX_REQUEST_ERROR'));
 	});	
 };
-window.pyrengine.deleteSelectedFiles = function(table_id, url) {
+window.pyrengine.deleteSelectedFiles = function(table_id, url, anchor_id) {
+	if (!anchor_id) {
+		anchor_id = 'delete-selected-btn';
+	}
 	var selected_uids = pyrengine.get_selected_rows(table_id);
 	if (selected_uids.length == 0) {
-		pyrengine.create_link_notify_box('delete-selected-btn', tr('SELECT_ITEMS_FIRST'));
+		pyrengine.create_link_notify_box(anchor_id, tr('SELECT_ITEMS_FIRST'));
 		return;
 	}
 	// ask confirmation
-	pyrengine.create_confirm_link('delete-selected-btn', function() { deleteSelectedFiles(table_id, url); });
+	pyrengine.create_confirm_link(anchor_id, function() { deleteSelectedFiles(table_id, url); });
 };
 
 var deleteArticle = function(url, article_id) {
