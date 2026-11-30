@@ -43,7 +43,7 @@ Special step for Macos before next step: you need to specify path to directory w
 so if you are using Postgres.app do this:
 
 ~~~~
-(.venv) $ PATH=/Applications/Postgres.app/Contents/Versions/17/bin/:$PATH pip install psycopg2==2.9.12
+(.venv) $ PATH=/Applications/Postgres.app/Contents/Versions/17/bin/:$PATH pip install 'psycopg[c]==3.3.9'
 ~~~~
 
 Install application in development mode:
@@ -233,10 +233,11 @@ We deploy application using wheel. First install package `build` required for pa
 Create distribution package:
 
 ~~~~
+(.venv) $ find . -type d -name "__pycache__" -exec rm -rf {} +
 (.venv) $ make build
 ~~~~
 
-Resulting wheel package will be placed to directory `dist/`, it looks like `pyrengine-1.0.9-py3-none-any.whl`.
+Resulting wheel package will be placed to directory `dist/`, it looks like `pyrengine-1.0.11-py3-none-any.whl`.
 
 
 

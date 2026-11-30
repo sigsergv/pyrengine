@@ -9,6 +9,7 @@ Release: 2026-xx-xx
 AI-assisted release.
 
 * fixed issue with timezone config
+* dependencies updated
 
 ## 1.0.10
 
