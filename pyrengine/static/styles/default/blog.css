@@ -344,8 +344,7 @@ acronym {
 	line-height: 1.45;
 }
 
-#sidebar .widget,
-#sidebar .pages-widget {
+#sidebar .widget-pages {
 	background-color: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: var(--radius);
@@ -353,17 +352,16 @@ acronym {
 	box-shadow: var(--shadow);
 }
 
-#sidebar .widget:empty,
-#sidebar .pages-widget:empty {
+#sidebar .widget-pages:empty {
 	display: none;
 }
 
-#sidebar .section {
+#sidebar .widget .section {
 	font-size: .7rem;
 	font-weight: 700;
 	letter-spacing: .09em;
 	text-transform: uppercase;
-	color: var(--muted);
+	/*color: var(--muted);*/
 	margin: 0 0 8px;
 	padding: 0;
 }
@@ -373,7 +371,7 @@ acronym {
 }
 
 #sidebar .section a {
-	color: var(--faint);
+	/*color: var(--faint);*/
 	text-decoration: none;
 }
 
