@@ -792,7 +792,7 @@ a.headerlink:hover {
 
 a.new-window {
 	text-decoration: none;
-	border-bottom: 1px solid currentColor;
+	border-bottom: 3px solid currentColor;
 }
 
 /* ------------------------------------------------------------------ */

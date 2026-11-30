@@ -3,19 +3,19 @@
 {% block title %}Markup language for pyrengine{% endblock %}
 
 {% block content %}
-<h2>Pyrengine text markup language for articles</h2>
+<div class="article">
+<h1>Pyrengine text markup language for articles</h1>
 
-<div>Pyrengine uses Markdown-based markup language, it supports complete core 
+<div>Pyrengine uses Markdown-based markup language, it supports complete core
     Markdown elements set plus some additional features.</div>
 
-<div>Please consult official Markdown 
-    <a href="http://daringfireball.net/projects/markdown/syntax">syntax documentation</a> 
-    for complete language reference and Python Markdown <a href="https://python-markdown.github.io/">documentation site</a>. In paragraphs below we are describing 
+<div>Please consult official Markdown
+    <a href="http://daringfireball.net/projects/markdown/syntax">syntax documentation</a>
+    for complete language reference and Python Markdown <a href="https://python-markdown.github.io/">documentation site</a>. In paragraphs below we are describing
     most used language construction.</div>
 
 <h2>Basic markup</h2>
 
-<div class="article">
 
 <div>Use an empty line to split text into separate paragraphs, each paragraph consists of non-empty text lines.</div>
 
@@ -43,9 +43,9 @@ And 2nd level
 
 ###### This is the smallest possible header</code></pre>
 
-<div>Inline text formatting is easy: enclose text in *-s to create 
+<div>Inline text formatting is easy: enclose text in *-s to create
 *<em>emphasized</em>* text and in double *-s **<strong>strong</strong>**
-text. Emphasized text is displayed as italic, and strong as an embolden text. 
+text. Emphasized text is displayed as italic, and strong as an embolden text.
 And of course there is an alternative: enclose phrase in underscores to create
 emphasized, and use triple *-s to create ***<strong><em>strong emphasis</em></strong>***.
 </div>
@@ -55,7 +55,7 @@ Strong ***emphasis***.</code></pre>
 
 <div>Lists are also easy, put each list item on separate line and prepend it with *, to create sublists place an indent before the *. </div>
 
-<div>In order to insert monospaced font (for inline code samples for example) use backticks (`), like this `<code>$x = sort($list);</code>`. If the code contains backtick then 
+<div>In order to insert monospaced font (for inline code samples for example) use backticks (`), like this `<code>$x = sort($list);</code>`. If the code contains backtick then
 enclose it with two backticks and so on: ``<code>$x = `ls`;</code>``.</div>
 
 <pre><code>* first list item
@@ -82,17 +82,17 @@ spaces as line above.</div>
     * unordered
     * list</code></pre>
 
-<div>Hypelinks are bit tricky,   intentionally doesn't parse URL-like 
+<div>Hypelinks are bit tricky,   intentionally doesn't parse URL-like
 character sequences and doesn't automatically transform them into the links.
-So you need to explicitly mark URLs: this text, for example, 
-&lt;https://github.com/sigsergv/pyrengine&gt; will be converted to clickable 
-hyperlink 
-<a href="https://github.com/sigsergv/pyrengine">https://github.com/sigsergv/pyrengine</a>. 
+So you need to explicitly mark URLs: this text, for example,
+&lt;https://github.com/sigsergv/pyrengine&gt; will be converted to clickable
+hyperlink
+<a href="https://github.com/sigsergv/pyrengine">https://github.com/sigsergv/pyrengine</a>.
 Email addresses also processed in similar way: &lt;sergei@regolit.com&gt; will be
 converted to mailto-hyperlink <a href="mailto:sergei@regolit.com">sergei@regolit.com</a>.
 </div>
 
-<pre><code>Visit google website &lt;http://google.com> to search 
+<pre><code>Visit google website &lt;http://google.com> to search
 internet about markdown.</code></pre>
 
 <div>You can use customized hyperlinks, see below an example, it will be displayed as
@@ -113,19 +113,16 @@ It could be multiline.
 >
 > And even multi-paragraph!</code></pre>
 
-</div>
-
 
 <h2>Extended markup</h2>
 
-<div class="article">
 
-<div>Extended markup is not a part of original markdown specs so the code 
+<div>Extended markup is not a part of original markdown specs so the code
 below has to be used in pyrengine only.</div>
 
 <h3>Images from pyrengine storage</h3>
 
-<div>Pyrengine has its own file storage and you can use pictures stored there in 
+<div>Pyrengine has its own file storage and you can use pictures stored there in
 your articles, syntax code for that is very similar to one that is
 used for inserting external images:</div>
 
@@ -154,8 +151,8 @@ HTML element IMG.</div>
 <h3>Footnotes</h3>
 
 <div>You can insert footnotes with hyperlinks, so if you want to create
-footnote, place footnote marker <code>[^fn-1]</code> in the text 
-(you can use any characters instead of <code>fn-1</code>, numbers, for example) and 
+footnote, place footnote marker <code>[^fn-1]</code> in the text
+(you can use any characters instead of <code>fn-1</code>, numbers, for example) and
 place footnote content somewhere in the article (at the very end of it
 for example):</div>
 
@@ -177,7 +174,7 @@ numbered hyperlinks are placed in the main text.</code></pre>
 
 **Multiline**
 :   Multiline defintion lines
-    are possible, just prepend 
+    are possible, just prepend
     lines with 4 spaces
 
 Plain term (not strong)
@@ -191,8 +188,8 @@ Plain term (not strong)
 &lt;dd>defintion data&lt;/dd>
 
 &lt;dt>&lt;strong>&lt;/strong>&lt;/dt>
-&lt;dd>Multiline defintion lines 
-are possible, just prepend lines 
+&lt;dd>Multiline defintion lines
+are possible, just prepend lines
 with 4 spaces&lt;/dd>
 
 &lt;dt>Plain term (not strong)&lt;/dt>
@@ -217,7 +214,7 @@ for (int x=0; x&lt;666; ++x) {
 <span class="p">}</span>
 </pre></div>
 
-<div>If you don't specify source code language the code block will be displayed 
+<div>If you don't specify source code language the code block will be displayed
 as regular code block without any source language detection.</div>
 
 <div>You can also render code with line numbers, to do that put the following construction
@@ -251,7 +248,7 @@ See all available options on <a href="https://pygments.org/docs/formatters/">pyg
 
 <h3>Splitting long articles</h3>
 
-<div>You can split large article into two parts using construction &lt;cut>. After rendering only the text 
+<div>You can split large article into two parts using construction &lt;cut>. After rendering only the text
 before &lt;cut> (“preview”) will be displayed in the articles list and after that preview hyperlink pointing to complete article will be
 place.
 </div>
@@ -284,10 +281,8 @@ Detailed extension description available on its web page: <a href="https://pytho
   &lt;td>C1&lt;/td>&lt;td>C2&lt;/td>
 &lt;/tr>
 &lt;/table></code></pre>
-</div>
 
 <h2>Usefull additions</h2>
-<div class="article">
 
 <div>You can use some decorations to improve text presentation. For example, to insert <em>dinkus</em> use one of these lines:
 
